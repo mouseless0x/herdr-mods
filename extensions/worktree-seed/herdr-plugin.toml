@@ -1,0 +1,10 @@
+id = "mous.worktree-seed"
+name = "Worktree Seed"
+version = "0.1.0"
+min_herdr_version = "0.8.0"
+description = "Copies .env and installs dependencies in new Herdr worktrees"
+platforms = ["linux", "macos", "windows"]
+
+[[events]]
+on = "worktree.created"
+command = ["node", "src/worktree-created.js"]

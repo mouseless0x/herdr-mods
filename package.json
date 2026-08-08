@@ -1,0 +1,15 @@
+{
+  "name": "herdr-mods",
+  "version": "0.1.0",
+  "description": "mouseless0x's custom Herdr plugins",
+  "private": true,
+  "keywords": ["herdr-plugin"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mouseless0x/herdr-mods.git"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
