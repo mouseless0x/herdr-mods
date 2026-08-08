@@ -1,0 +1,20 @@
+id = "mous.pr-finish"
+name = "PR Finish"
+version = "0.1.0"
+min_herdr_version = "0.8.0"
+description = "Merge or close a pull request and remove its Herdr worktree"
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "finish"
+title = "Finish pull request"
+contexts = ["workspace"]
+command = ["node", "src/open-popup.js"]
+
+[[panes]]
+id = "finish"
+title = "Finish pull request"
+placement = "popup"
+width = "60%"
+height = "60%"
+command = ["bash", "src/finish.sh"]
