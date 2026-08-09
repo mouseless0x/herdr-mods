@@ -1,6 +1,6 @@
 # Herdr PR Finish
 
-Finish the pull request for the active Herdr worktree from a warm-accented popup designed to complement Tokyo Night. The plugin can squash-merge an open PR, close it, or remove a worktree whose PR is already closed or merged. It refuses to continue when the worktree has uncommitted changes and verifies the resulting PR state before asking Herdr to remove the checkout.
+Finish the pull request for the active Herdr worktree from a warm-accented popup designed to complement Tokyo Night. The plugin can squash-merge an open PR, close it, or remove a worktree whose PR is already closed or merged. After a successful merge, it pulls the merged changes into the repository's main checkout and opens that root workspace. It refuses to continue when the worktree has uncommitted changes and verifies the resulting PR state before asking Herdr to remove the checkout.
 
 ## Requirements
 

@@ -1,8 +1,8 @@
 id = "mous.pr-finish"
 name = "PR Finish"
-version = "0.1.0"
+version = "0.1.1"
 min_herdr_version = "0.8.0"
-description = "Merge or close a pull request and remove its Herdr worktree"
+description = "Merge or close a pull request, refresh the repository root, and remove its Herdr worktree"
 platforms = ["linux", "macos"]
 
 [[actions]]

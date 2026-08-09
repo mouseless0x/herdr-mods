@@ -33,9 +33,11 @@ command -v gum >/dev/null 2>&1 || fail "gum is not installed"
 workspace_json=$("$herdr_bin" workspace get "$workspace_id" 2>/dev/null) \
     || fail "could not inspect workspace $workspace_id"
 checkout_path=$(jq -r '.result.workspace.worktree.checkout_path // empty' <<<"$workspace_json")
+repo_root=$(jq -r '.result.workspace.worktree.repo_root // empty' <<<"$workspace_json")
 is_linked_worktree=$(jq -r '.result.workspace.worktree.is_linked_worktree // false' <<<"$workspace_json")
 
 [[ -n "$checkout_path" ]] || fail "the active workspace is not a Git worktree"
+[[ -n "$repo_root" ]] || fail "the active workspace does not have a repository root"
 [[ "$is_linked_worktree" == true ]] || fail "refusing to remove the repository's main checkout"
 cd "$checkout_path"
 
@@ -90,6 +92,13 @@ actual_state=$(gh pr view "$pr_url" --json state --jq '.state' 2>/dev/null) \
     || fail "could not verify the pull request state"
 if [[ "$actual_state" != "$expected_state" ]]; then
     fail "PR is $actual_state, not $expected_state; keeping the worktree open"
+fi
+
+if [[ "$action" == "Merge PR (squash)" ]]; then
+    git -C "$repo_root" pull \
+        || fail "PR merged, but git pull failed in $repo_root"
+    "$herdr_bin" worktree open --cwd "$repo_root" --path "$repo_root" --focus \
+        || fail "PR merged and pulled, but the repository root could not be opened"
 fi
 
 "$herdr_bin" worktree remove --workspace "$workspace_id" \
